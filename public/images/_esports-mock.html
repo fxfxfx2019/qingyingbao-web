@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1200px;
+      height: 720px;
+      font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      background: linear-gradient(145deg, #0b1f3a 0%, #0e3a6b 45%, #0c4a6e 100%);
+      color: #e8eef8;
+      overflow: hidden;
+      padding: 28px 32px;
+    }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #38bdf8, #0071e3);
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 14px; color: #fff;
+    }
+    .brand h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand p { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+    .badge {
+      background: rgba(248, 113, 113, 0.18);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 16px;
+      height: calc(100% - 70px);
+    }
+    .panel {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 16px;
+      backdrop-filter: blur(8px);
+    }
+    .panel h2 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #93c5fd;
+      margin-bottom: 12px;
+      letter-spacing: 0.04em;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      text-align: left;
+      color: #94a3b8;
+      font-weight: 600;
+      font-size: 11px;
+      padding: 8px 6px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    td {
+      padding: 10px 6px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      vertical-align: middle;
+    }
+    .ok { color: #4ade80; font-weight: 700; }
+    .warn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(248,113,113,0.15);
+      color: #fca5a5;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+    .mono { font-family: ui-monospace, Consolas, monospace; color: #cbd5e1; font-size: 12px; }
+    .alert {
+      background: rgba(248, 113, 113, 0.1);
+      border: 1px solid rgba(248, 113, 113, 0.28);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .alert .t { font-size: 11px; color: #fca5a5; font-weight: 700; margin-bottom: 4px; }
+    .alert .m { font-size: 13px; color: #f1f5f9; font-weight: 600; line-height: 1.4; }
+    .alert .to { font-size: 11px; color: #94a3b8; margin-top: 6px; }
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat {
+      background: rgba(255,255,255,0.05);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat b { display: block; font-size: 22px; font-weight: 800; color: #fff; }
+    .stat span { font-size: 11px; color: #94a3b8; }
+    .stat.warn-s b { color: #fca5a5; }
+    .stat.ok-s b { color: #4ade80; }
+    .foot {
+      margin-top: 12px;
+      font-size: 11px;
+      color: #64748b;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand">
+      <div class="logo">轻</div>
+      <div>
+        <h1>电竞硬件监测</h1>
+        <p>实时监测 · 变动预警 · 多端通知</p>
+      </div>
+    </div>
+    <div class="badge">● 2 条预警待处理</div>
+  </div>
+  <div class="grid">
+    <div class="panel">
+      <h2>房间设备状态</h2>
+      <div class="stats">
+        <div class="stat ok-s"><b>18</b><span>正常设备</span></div>
+        <div class="stat warn-s"><b>2</b><span>异常预警</span></div>
+        <div class="stat"><b>20</b><span>监测中</span></div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>房号</th>
+            <th>设备</th>
+            <th>状态</th>
+            <th>GPU</th>
+            <th>硬盘</th>
+            <th>更新</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>801</b></td>
+            <td class="mono">PC-A01</td>
+            <td class="ok">正常</td>
+            <td>OK</td>
+            <td>OK</td>
+            <td class="mono">14:28</td>
+          </tr>
+          <tr>
+            <td><b>802</b></td>
+            <td class="mono">PC-A02</td>
+            <td><span class="warn">预警</span></td>
+            <td style="color:#fca5a5">序列号变更</td>
+            <td>OK</td>
+            <td class="mono">14:22</td>
+          </tr>
+          <tr>
+            <td><b>806</b></td>
+            <td class="mono">PC-B01</td>
+            <td class="ok">正常</td>
+            <td>OK</td>
+            <td>OK</td>
+            <td class="mono">14:20</td>
+          </tr>
+          <tr>
+            <td><b>810</b></td>
+            <td class="mono">PC-B04</td>
+            <td><span class="warn">预警</span></td>
+            <td>OK</td>
+            <td style="color:#fca5a5">被拔出</td>
+            <td class="mono">11:05</td>
+          </tr>
+          <tr>
+            <td><b>815</b></td>
+            <td class="mono">PC-C02</td>
+            <td class="ok">正常</td>
+            <td>OK</td>
+            <td>OK</td>
+            <td class="mono">14:18</td>
+          </tr>
+          <tr>
+            <td><b>821</b></td>
+            <td class="mono">PC-C08</td>
+            <td class="ok">正常</td>
+            <td>OK</td>
+            <td>OK</td>
+            <td class="mono">14:15</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <h2>预警通知</h2>
+      <div class="alert">
+        <div class="t">14:22 · 802 房</div>
+        <div class="m">显卡序列号变更，疑似硬件拆换</div>
+        <div class="to">已通知：老板 / 管家 / PMS</div>
+      </div>
+      <div class="alert">
+        <div class="t">11:05 · 810 房</div>
+        <div class="m">机械硬盘被拔出</div>
+        <div class="to">已通知：老板 / 管家 / PMS</div>
+      </div>
+      <div style="margin-top:16px;padding:14px;border-radius:12px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.2);">
+        <div style="font-size:12px;color:#7dd3fc;font-weight:700;margin-bottom:6px;">监测能力</div>
+        <div style="font-size:12px;line-height:1.7;color:#cbd5e1;">
+          · GPU / 硬盘 / 内存序列号<br/>
+          · 拔插与更换即时告警<br/>
+          · 多端推送老板、管家、PMS
+        </div>
+      </div>
+      <div class="foot">轻赢宝 · 电竞硬件监测插件</div>
+    </div>
+  </div>
+</body>
+</html>
